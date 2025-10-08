@@ -1,0 +1,34 @@
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class SeleniumTest {
+    public static void main(String[] args) {
+        // Set path to your ChromeDriver
+        System.setProperty("webdriver.chrome.driver", "path/to/chromedriver");
+
+        // Launch Chrome
+        WebDriver driver = new ChromeDriver();
+
+        // Go to Google
+        driver.get("https://www.google.com");
+
+        // Find search box and enter text
+        WebElement searchBox = driver.findElement(By.name("q"));
+        searchBox.sendKeys("Selenium WebDriver");
+        searchBox.submit();
+
+        // Wait and get title
+        try {
+            Thread.sleep(2000); // not best practice but simple
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        System.out.println("🔎 Page Title: " + driver.getTitle());
+
+        // Close browser
+        driver.quit();
+    }
+}
